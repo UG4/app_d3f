@@ -61,10 +61,12 @@ test-system:
     - export PATH="$PATH:$UGHUB_DIR"
     # Install UG4.
     - cd $UG_DIR
-    - ughub init && ughub install ugcore ConvectionDiffusion Limex JSONForUG4 JSONToolkit ProMesh Richards SuperLU6 BoostForUG4
+    - ughub init && ughub install ugcore ConvectionDiffusion Limex JSONForUG4 JSONToolkit ProMesh Richards SuperLU6 BoostForUG4 PhreeqC
     - cd $UG_DIR/plugins/JSONToolkit
     - git submodule update --init --recursive
     - cd $UG_DIR/plugins/SuperLU6
+    - git submodule update --init --recursive
+    - cd $UG_DIR/plugins/PhreeqC
     - git submodule update --init --recursive
     - cd $UG_DIR/externals/JSONForUG4
     - git submodule update --init --recursive
