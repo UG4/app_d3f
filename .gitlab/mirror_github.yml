@@ -1,0 +1,20 @@
+mirror_to_github:
+  stage: deploy
+  image:
+    name: alpine/git:latest
+    entrypoint: [""]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    # Safety check: master and main must have unrelated histories.
+    #- |
+    #  if git merge-base --is-ancestor "${SHA1_D3F_FIRST_COMMIT}" main >/dev/null 2>&1; then
+    #    echo "ERROR: GitLab has an invalid ancestor."
+    #    echo "Refusing to mirror main to GitHub."
+    #    exit 1
+    #  fi
+    #  echo "Safety check passed: master and main have unrelated histories."
+
+    # Now go ahead and push!
+    - git remote add github "https://oauth2:${GITHUB_TOKEN}@github.com/UG4/app_d3f.git"
+    - git push github HEAD:main
