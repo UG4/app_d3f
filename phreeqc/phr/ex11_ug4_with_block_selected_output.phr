@@ -1,0 +1,67 @@
+# PhreeqC input file, derived from PhreeqC example 11, essentially by restricting
+# on only one cell for the column and removing block like ADVECTION and TRANSPORT.
+# Cf. also the corresponding content of function 'make_initial_conditions()' from
+# PhreeqPy example 'advect.py' (18122015ih). There that content is run in function
+# 'initialize()' and afterwards solution of cell 1 is copied to cells 1-40 - which
+# is the same procedere in ug4-s1t
+
+# DATABASE keyword for "stand-alone" execution by PhreeqC:
+#DATABASE /Users/ingo/ug4/plugins/PhreeqC/externals/iphreeqc-3.3.5-10806/database/phreeqc.dat
+
+TITLE Example 11.--Transport and cation exchange.
+SOLUTION 0  CaCl2
+    units            mmol/kgw
+    temp             25.0
+    pH               7.0     charge
+    pe               12.5    O2(g)   -0.68
+    Ca               0.6
+    Cl               1.2
+SOLUTION 1  Initial solution for column
+    units            mmol/kgw
+    temp             25.0
+    pH               7.0     charge
+    pe               12.5    O2(g)   -0.68
+    Na               1.0
+    K                0.2
+    N(5)             1.2
+#END
+EXCHANGE 1
+    -equilibrate 1
+    X                0.0011
+#END
+
+# TEST (30012017): Print some output into (main) PhreeqC output file (needs execution of m_IPHreeqc.SetOutputFileOn(true); in the code)
+PRINT	
+	-reset false
+	-warnings false
+	-echo_input		true
+#	-selected_output	true # Controls printing of the information defined in block SELECTED_OUTPUT
+	-user_print		true # Controls printing of the information defined in block USER_PRINT
+# Define block SELECTED_OUTPUT in input file instead of generating in code:
+SELECTED_OUTPUT
+        -file            ex11_ug4_with_block_selected_output.sel
+        -reset           false
+USER_PUNCH
+    -headings    Ca     Cl      K       N       Na      cb      H       O
+10   w = TOT("water")
+20   PUNCH TOT("Ca")
+30   PUNCH TOT("Cl")
+40   PUNCH TOT("K")
+50   PUNCH TOT("N(5)")
+60   PUNCH TOT("Na")
+70   PUNCH CHARGE_BALANCE, TOT("H"), TOT("O")
+END
+
+################################################################################
+# Test: Define block SELECTED_OUTPUT as in ex11 (stand-alone input file)
+#SELECTED_OUTPUT
+#        -file            ex11_ug4_with_block_selected_output.sel
+#        -reset           false
+##        -step
+#        -charge_balance #  Instead of "-headings ... cb ..." as in advect.py
+#        -totals          Ca Cl K N(5) Na H O # order of species as in constructed block SELECTED_OUTPUT; "N(5) added and "H O" appended w.r.t. original ex11
+##USER_PUNCH
+##  -heading  Pore_vol
+##  10 PUNCH (STEP_NO + .5) / 40.
+#END
+################################################################################

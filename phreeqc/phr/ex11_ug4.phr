@@ -1,0 +1,31 @@
+# PhreeqC input file, derived from PhreeqC example 11, essentially by restricting
+# on only one cell for the column and removing block like ADVECTION and TRANSPORT.
+# Cf. also the corresponding content of function 'make_initial_conditions()' from
+# PhreeqPy example 'advect.py' (18122015ih). There that content is run in function
+# 'initialize()' and afterwards solution of cell 1 is copied to cells 1-40 - which
+# is the same procedere in ug4-s1t
+
+# DATABASE keyword for "stand-alone" execution by PhreeqC:
+DATABASE /Users/ingo/ug4/plugins/PhreeqC/externals/iphreeqc-3.3.5-10806/database/phreeqc.dat
+
+TITLE Example 11.--Transport and cation exchange.
+SOLUTION 0  CaCl2
+    units            mmol/kgw
+    temp             25.0
+    pH               7.0     charge
+    pe               12.5    O2(g)   -0.68
+    Ca               0.6
+    Cl               1.2
+SOLUTION 1  Initial solution for column
+    units            mmol/kgw
+    temp             25.0
+    pH               7.0     charge
+    pe               12.5    O2(g)   -0.68
+    Na               1.0
+    K                0.2
+    N(5)             1.2
+END
+EXCHANGE 1
+    -equilibrate 1
+    X                0.0011
+END
