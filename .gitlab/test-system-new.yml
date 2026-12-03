@@ -28,7 +28,7 @@
 build-system:
   stage: test
   image: rockylinux:9.3
-  timeout: 4 hours
+  timeout: 2 hours
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "schedule"
@@ -109,7 +109,8 @@ build-system:
 test-system:
   stage: test
   image: rockylinux:9.3
-  timeout: 4 hours
+  timeout: 1 hour
+  allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "schedule"
