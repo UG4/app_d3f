@@ -25,10 +25,12 @@
         UG_CXX_COMPILER: "mpicxx"
         UG_MPI: "mpi/openmpi-x86_64"
 
-build-system:
-  stage: test
+default:
   image: rockylinux:9.3
   timeout: 2 hours
+
+build-system:
+  stage: build
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "schedule"
@@ -108,7 +110,6 @@ build-system:
 
 test-system:
   stage: test
-  image: rockylinux:9.3
   timeout: 1 hour
   allow_failure: true
   rules:
